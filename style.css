@@ -1,7 +1,23 @@
+/* ===================================================================
+   MIT-Style Replica – Ordered & Optimized CSS
+   Structure:
+   1) Tokens & Resets
+   2) Layout Utilities
+   3) Header Group (banner + nav) / Navbar
+   4) Hero
+   5) Buttons
+   6) Content Sections (bands, typography)
+   7) Components (cards, events)
+   8) Footer
+   9) Section Images & Alumni
+   10) Media Queries (960px, 900px, 768px, 640px, 600px)
+   =================================================================== */
+
+/* ========================= 1) TOKENS & RESETS ====================== */
 :root {
   --mit-red: #a31f34;
   --mit-search: #ea4335;
-  --text: #111; /* body text color */
+  --text: #111;
   --bg: #ffffff;
   --line: #e3e5e8;
   --muted: #5b6770;
@@ -10,89 +26,127 @@
   --link: #0a5bd3;
 }
 
-/* Reset */
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
+html,
 body {
-  margin: 0;
+  height: 100%;
+}
+body {
   font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-  color: #111; /* dark readable text */
-  background: #ffffff; /* clean white background */
+  color: var(--text);
+  background: var(--bg);
 }
 
-/* ===== Header Layout ===== */
-.mit-header {
-  background: var(--mit-red);
-  color: #ffffff;
+/* ======================= 2) LAYOUT UTILITIES ======================= */
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* ================== 3) HEADER GROUP (BANNER + NAV) ================= */
+/* Sticky wrapper so banner + navbar hide together on mobile */
+.header-group {
   position: sticky;
   top: 0;
   z-index: 999;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+  transition: transform 0.25s ease;
+  background: #fff;
 }
 
+/* Small informational banner */
+.site-banner {
+  background: #fff4c4; /* yellow-cream tone */
+  color: #222;
+  text-align: center;
+  padding: 0.6rem 1rem;
+  border-bottom: 2px solid #f0d98c;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  font-size: 0.95rem;
+}
+.banner-wrap {
+  max-width: 960px;
+  margin: 0 auto;
+}
+.site-banner h1 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  color: #111;
+}
+.site-banner p {
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: #333;
+  max-width: 70ch;
+  margin: 0 auto;
+}
+
+/* Navbar */
+.mit-header {
+  background: var(--mit-red);
+  color: #fff;
+  position: static; /* keep non-sticky; wrapper controls stickiness */
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+}
 .mit-navwrap {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 1.5rem;
-  height: 80px; /* navbar height */
   gap: 1.5rem;
+  padding: 0 1.5rem;
+  height: 80px;
 }
-
-/* ===== Logo placeholder ===== */
+/* Logo area (image added by user) */
 .mit-logo-area {
-  width: 160px; /* adjust to your actual logo width */
-  height: 50px; /* space for the image */
+  width: 160px;
+  height: 50px;
   background: transparent;
-  flex-shrink: 0;
   display: flex;
   align-items: center;
+  flex-shrink: 0;
 }
-
 .mit-logo-area img {
   width: 100%;
   max-height: 50px;
   height: auto;
   display: block;
 }
-
-/* ===== Navigation ===== */
+/* Links */
 .mit-nav ul {
   list-style: none;
   display: flex;
   flex-wrap: wrap;
   gap: 2rem;
 }
-
 .mit-nav a {
-  color: #ffffff;
+  color: #fff;
   text-decoration: none;
   font-weight: 700;
   font-size: 1.05rem;
-  transition: background 0.2s ease;
   padding: 0.4rem 0.5rem;
   border-radius: 3px;
+  transition: background 0.2s ease;
 }
-
 .mit-nav a:hover {
   background: rgba(0, 0, 0, 0.25);
 }
-
-/* ===== Search Button ===== */
+/* Search button */
 .mit-search-btn {
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 4px;
   background: var(--mit-search);
   color: #fff;
   text-decoration: none;
   font-size: 1.3rem;
-  width: 48px;
-  height: 48px;
-  border-radius: 4px;
   flex-shrink: 0;
   transition: filter 0.2s ease;
 }
@@ -100,61 +154,14 @@ body {
   filter: brightness(1.1);
 }
 
-/* Smooth hide/show of the sticky header */
-.mit-header {
-  transition: transform 0.25s ease;
-}
-
-/* ===== Responsive ===== */
-
+/* Mobile hide state (JS toggles .nav-hidden) */
 @media (max-width: 900px) {
-  .mit-header.nav-hidden {
+  .header-group.nav-hidden {
     transform: translateY(-100%);
   }
 }
 
-@media (max-width: 900px) {
-  .mit-navwrap {
-    flex-wrap: wrap;
-    height: auto;
-    padding: 1rem;
-  }
-
-  .mit-logo-area {
-    width: 100%;
-    justify-content: center;
-    margin-bottom: 0.5rem;
-  }
-
-  .mit-nav ul {
-    justify-content: center;
-    gap: 1rem;
-  }
-
-  .mit-search-btn {
-    width: 42px;
-    height: 42px;
-    font-size: 1.1rem;
-  }
-}
-
-@media (max-width: 600px) {
-  .mit-nav ul {
-    flex-direction: column;
-    align-items: center;
-    gap: 0.75rem;
-  }
-  .mit-navwrap {
-    flex-direction: column;
-    align-items: center;
-  }
-}
-
-.wrap {
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 0 1rem;
-}
+/* ============================== 4) HERO ============================ */
 .hero {
   background: linear-gradient(180deg, #fafafa, #f4f5f6);
   border-bottom: 1px solid var(--line);
@@ -182,40 +189,31 @@ body {
   color: var(--muted);
   max-width: 62ch;
 }
-
 .hero__media {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 320px; /* controls banner height */
-  overflow: hidden; /* hide overflow so the image can cover */
+  height: 320px;
+  overflow: hidden;
   background: #fff;
   border: 1px solid var(--line);
   border-radius: 12px;
-  padding: 0;
 }
-
 .hero-img {
   width: 100%;
   height: 100%;
-  max-width: none; /* allow full-width inside container */
-  object-fit: cover; /* fill without distortion */
-  display: block; /* remove inline gaps */
+  object-fit: cover;
+  display: block;
   border-radius: 12px;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
-
 .hero-img:hover {
   transform: scale(1.02);
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
 }
 
-.hero__cta {
-  display: flex;
-  gap: 0.75rem;
-  margin-top: 1rem;
-}
+/* ============================= 5) BUTTONS ========================== */
 .btn {
   display: inline-block;
   background: var(--mit-red);
@@ -229,22 +227,25 @@ body {
   color: var(--mit-red);
   border: 2px solid var(--mit-red);
 }
+.hero__cta {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
 
+/* ==================== 6) CONTENT SECTIONS (BANDS) ================= */
 .band {
   padding: 3rem 0 2.5rem;
 }
-
 .band--alt {
   background: #f7f8fa;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
-
 .band__title {
   margin: 0 0 0.75rem;
 }
-
-/* --- Informational sections: typography & spacing --- */
+/* Readability */
 .band p {
   line-height: 1.7;
   max-width: 75ch;
@@ -267,8 +268,7 @@ body {
   margin: 0.5rem 0 0.35rem;
   color: var(--ink);
 }
-
-/* Two-column layout for 'Who We Are' */
+/* Two-column helper */
 .cols-2 {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -276,6 +276,8 @@ body {
   margin-top: 1rem;
 }
 
+/* ============================ 7) COMPONENTS ======================== */
+/* Cards */
 .cards {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -296,23 +298,18 @@ body {
   font-size: 2rem;
   margin-bottom: 0.75rem;
 }
-
-/* --- Card image styling --- */
 .card-media-img {
   width: 100%;
   height: 100%;
-  object-fit: cover; /* fills the area neatly without distortion */
-  border-radius: 6px; /* matches the card style */
+  object-fit: cover;
+  border-radius: 6px;
   display: block;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
-
-/* Subtle hover zoom for interactivity */
 .card:hover .card-media-img {
   transform: scale(1.03);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
-
 .card h3 {
   margin: 0.25rem 0;
 }
@@ -321,6 +318,7 @@ body {
   margin: 0.25rem 0 0;
 }
 
+/* Events */
 .events {
   list-style: none;
   padding: 0;
@@ -342,6 +340,7 @@ body {
   color: var(--mit-red);
 }
 
+/* ============================== 8) FOOTER ========================== */
 .site-footer {
   background: #111;
   color: #e9eaec;
@@ -370,28 +369,24 @@ body {
   font-size: 0.9rem;
 }
 
-/* Vertical timeline for 'Our History' */
-.timeline {
-  position: relative;
-  margin-top: 1.25rem;
-  padding-left: 1.25rem;
-  border-left: 3px solid var(--line);
+/* ===================== 9) SECTION IMAGES & ALUMNI ================= */
+/* Section header images */
+.section-img {
+  width: 100%;
+  max-width: 960px;
+  height: 300px;
+  display: block;
+  margin: 0 auto 1.8rem;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
-.timeline article {
-  margin: 0 0 1rem 0;
-  padding-left: 0.25rem;
+.section-img:hover {
+  transform: scale(1.02);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
 }
-.timeline h4 {
-  margin: 0 0 0.25rem;
-  color: var(--mit-red);
-  font-weight: 800;
-}
-.timeline p {
-  margin: 0;
-  color: var(--muted);
-}
-
-/* Alumni grid cards */
+/* Alumni */
 .alumni-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -425,7 +420,15 @@ body {
 .alumni-card .btn.btn--ghost {
   border-width: 2px;
 }
+.alumni-photo {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-bottom: 0.75rem;
+}
 
+/* ========================== 10) MEDIA QUERIES ====================== */
 @media (max-width: 960px) {
   .hero__inner {
     grid-template-columns: 1fr;
@@ -443,6 +446,42 @@ body {
     grid-template-columns: 1fr 1fr;
   }
 }
+
+@media (max-width: 900px) {
+  .mit-navwrap {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 1rem;
+  }
+  .mit-logo-area {
+    width: 100%;
+    justify-content: center;
+    margin-bottom: 0.5rem;
+  }
+  .mit-nav ul {
+    justify-content: center;
+    gap: 1rem;
+  }
+  .mit-search-btn {
+    width: 42px;
+    height: 42px;
+    font-size: 1.1rem;
+  }
+  .section-img {
+    height: 220px;
+    max-width: 90%;
+  }
+}
+
+@media (max-width: 768px) {
+  .site-banner h1 {
+    font-size: 1.3rem;
+  }
+  .site-banner p {
+    font-size: 0.95rem;
+  }
+}
+
 @media (max-width: 640px) {
   .cards {
     grid-template-columns: 1fr;
@@ -452,100 +491,19 @@ body {
   }
 }
 
-/* --- Section header images --- */
-.section-img {
-  width: 100%; /* keeps images from stretching too wide */
-  height: 300px; /* uniform height for all section images */
-  display: block;
-  margin: 0 auto 1.8rem auto; /* centers image with bottom spacing */ /* soft rounded corners */
-  object-fit: cover; /* ensures images crop nicely */
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15); /* soft drop shadow */
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-/* Subtle hover effect (optional for polish) */
-.section-img:hover {
-  transform: scale(1.02);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
-}
-
-/* Responsive adjustments */
-@media (max-width: 900px) {
-  .section-img {
-    height: 220px;
-    max-width: 90%;
-  }
-}
-
 @media (max-width: 600px) {
+  .mit-navwrap {
+    flex-direction: column;
+    align-items: center;
+  }
+  .mit-nav ul {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+  }
   .section-img {
     height: 180px;
     max-width: 100%;
     border-radius: 8px;
-  }
-}
-
-.alumni-photo {
-  width: 100%;
-  height: 200px;
-  object-fit: cover;
-  border-radius: 6px;
-  margin-bottom: 0.75rem;
-}
-
-/* === Top Banner === */
-
-.site-banner {
-  background: #fff4c4; /* yellow-cream tone */
-  color: #222;
-  text-align: center;
-  padding: 0.6rem 1rem;
-  border-bottom: 2px solid #f0d98c;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
-  font-size: 0.95rem;
-}
-
-.banner-wrap {
-  max-width: 960px;
-  margin: 0 auto;
-}
-
-.site-banner h1 {
-  font-size: 1rem;
-  font-weight: 700;
-  margin-bottom: 0.25rem;
-  color: #111;
-}
-
-.site-banner p {
-  font-size: 0.9rem;
-  line-height: 1.4;
-  color: #333;
-  max-width: 70ch;
-  margin: 0 auto;
-}
-
-/* === Banner + Nav scroll behavior === */
-.header-group {
-  position: sticky;
-  top: 0;
-  z-index: 999;
-  transition: transform 0.25s ease;
-}
-
-/* Hidden state for mobile (JS adds .nav-hidden) */
-@media (max-width: 900px) {
-  .header-group.nav-hidden {
-    transform: translateY(-100%);
-  }
-}
-
-/* Responsive adjustments */
-@media (max-width: 768px) {
-  .site-banner h1 {
-    font-size: 1.3rem;
-  }
-  .site-banner p {
-    font-size: 0.95rem;
   }
 }

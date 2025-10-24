@@ -33,7 +33,7 @@ const observer = new MutationObserver(() => {
 });
 observer.observe(nav, { attributes: true, attributeFilter: ['class'] });
 
-// Hide sticky nav on scroll down (mobile only), show on scroll up
+// Hide header group (banner + nav) on scroll down in mobile, show on scroll up
 (function () {
     const header = document.querySelector('.header-group');
     if (!header) return;
@@ -44,21 +44,23 @@ observer.observe(nav, { attributes: true, attributeFilter: ['class'] });
 
     function applyState() {
         const y = window.scrollY;
+
         if (mq.matches) {
             if (y > lastY && y > 10) {
-                header.classList.add('nav-hidden');   // scrolling down -> hide
+                header.classList.add('nav-hidden'); // hide
             } else {
-                header.classList.remove('nav-hidden'); // scrolling up -> show
+                header.classList.remove('nav-hidden'); // show
             }
         } else {
-            header.classList.remove('nav-hidden');   // always visible on desktop
+            header.classList.remove('nav-hidden');
         }
-        lastY = Math.max(y, 0);
+
+        lastY = y;
     }
 
     window.addEventListener('scroll', () => {
         if (!ticking) {
-            requestAnimationFrame(() => {
+            window.requestAnimationFrame(() => {
                 applyState();
                 ticking = false;
             });
@@ -66,7 +68,6 @@ observer.observe(nav, { attributes: true, attributeFilter: ['class'] });
         }
     });
 
-    // Re-evaluate if screen size changes
     mq.addEventListener('change', applyState);
     applyState();
 })();
