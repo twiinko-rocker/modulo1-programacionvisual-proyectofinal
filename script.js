@@ -35,7 +35,7 @@ observer.observe(nav, { attributes: true, attributeFilter: ['class'] });
 
 // Hide sticky nav on scroll down (mobile only), show on scroll up
 (function () {
-    const header = document.querySelector('.mit-header');
+    const header = document.querySelector('.header-group');
     if (!header) return;
 
     const mq = window.matchMedia('(max-width: 900px)');

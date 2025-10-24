@@ -525,6 +525,21 @@ body {
   margin: 0 auto;
 }
 
+/* === Banner + Nav scroll behavior === */
+.header-group {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  transition: transform 0.25s ease;
+}
+
+/* Hidden state for mobile (JS adds .nav-hidden) */
+@media (max-width: 900px) {
+  .header-group.nav-hidden {
+    transform: translateY(-100%);
+  }
+}
+
 /* Responsive adjustments */
 @media (max-width: 768px) {
   .site-banner h1 {
