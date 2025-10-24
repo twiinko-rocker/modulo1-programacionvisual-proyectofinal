@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MIT — Massachusetts Institute of Technology (Replica)</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- === Top Banner === -->
+    <div class="site-banner">
+      <div class="banner-wrap">
+        <h1>Alan Correa — Proyecto final para Programación Visual</h1>
+        <p>
+          Este sitio es un prototipo de una plataforma educativa desarrollado con
+          <strong>HTML</strong>, <strong>CSS</strong> y
+          <strong>JavaScript</strong>, inspirado en el diseño y la funcionalidad
+          de la página oficial del <strong>MIT</strong>. Representa un ejemplo
+          de cómo estructurar una página web educativa moderna y responsiva.
+        </p>
+      </div>
+    </div>
+    <!-- Nav -->
+    <header class="mit-header">
+      <div class="mit-navwrap">
+        <div class="mit-logo-area">
+          <a href="https://www.mit.edu/" target="_blank" class="mit-logo-link">
+            <img src="/assets/logo.png" alt="MIT Logo" />
+          </a>
+        </div>
+        <nav class="mit-nav" aria-label="Main Navigation">
+          <ul>
+            <li>
+              <a href="https://www.mit.edu/education" target="_blank"
+                >Education</a
+              >
+            </li>
+            <li>
+              <a href="https://www.mit.edu/research" target="_blank"
+                >Research</a
+              >
+            </li>
+            <li>
+              <a href="https://www.mit.edu/innovation" target="_blank"
+                >Innovation</a
+              >
+            </li>
+            <li>
+              <a href="https://www.mit.edu/admissions" target="_blank"
+                >Admissions + Aid</a
+              >
+            </li>
+            <li>
+              <a href="https://www.mit.edu/campus-life/" target="_blank"
+                >Campus Life</a
+              >
+            </li>
+            <li>
+              <a href="https://www.mit.edu/about" target="_blank">About MIT</a>
+            </li>
+            <li>
+              <a href="https://www.mit.edu/" target="_blank">News</a>
+            </li>
+          </ul>
+        </nav>
+
+        <a
+          href="https://search.mit.edu"
+          target="_blank"
+          class="mit-search-btn"
+          aria-label="Search MIT"
+          >🔍</a
+        >
+      </div>
+    </header>
+    <main>
+      <section class="hero" id="about">
+        <div class="wrap hero__inner">
+          <div class="hero__text">
+            <p class="eyebrow">Spotlight</p>
+            <h1>
+              Solving the world’s greatest challenges through science,
+              engineering, and innovation.
+            </h1>
+            <p class="sub">
+              MIT is a community of hands-on problem solvers in love with
+              fundamental science and eager to make the world a better place.
+            </p>
+            <div class="hero__cta">
+              <a
+                class="btn"
+                href="https://www.mit.edu/research/"
+                target="_blank"
+                >Explore Research</a
+              >
+              <a
+                class="btn btn--ghost"
+                href="https://www.mit.edu/"
+                target="_blank"
+                >Visit MIT</a
+              >
+            </div>
+          </div>
+          <figure class="hero__media" aria-label="Hero image">
+            <img src="./assets/Spotlight..jpg" alt="" class="Hero-img" />
+          </figure>
+        </div>
+      </section>
+
+      <section class="grid band" id="news">
+        <div class="wrap">
+          <h2 class="band__title">Latest News</h2>
+          <div class="cards">
+            <article class="card">
+              <div class="card__media">
+                <img
+                  src="./assets/battery.jpeg"
+                  alt=""
+                  class="card-media-img"
+                />
+              </div>
+              <h3>
+                <a href="https://news.mit.edu" target="_blank" rel="noopener"
+                  >New technique boosts battery longevity</a
+                >
+              </h3>
+              <p>
+                Engineers demonstrate stable cycling with novel electrolyte
+                design.
+              </p>
+            </article>
+            <article class="card">
+              <div class="card__media">
+                <img
+                  src="./assets/robot_woman_watching-video_1medium.jpg"
+                  alt=""
+                  class="card-media-img"
+                />
+              </div>
+              <h3>
+                <a href="https://news.mit.edu" target="_blank" rel="noopener"
+                  >Robots learn by watching humans</a
+                >
+              </h3>
+              <p>
+                Researchers unveil a simple framework for imitation at scale.
+              </p>
+            </article>
+            <article class="card">
+              <div class="card__media">
+                <img src="./assets/Climate.jpg" alt="" class="card-media-img" />
+              </div>
+              <h3>
+                <a href="https://news.mit.edu" target="_blank" rel="noopener"
+                  >Climate models sharpen regional forecasts</a
+                >
+              </h3>
+              <p>
+                Interdisciplinary team refines near-term projections for cities.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- About / Who We Are -->
+      <section id="about" class="band band--alt">
+        <div class="wrap">
+          <img
+            src="./assets/who_we_are_img.jpg"
+            alt="Who We Are"
+            class="section-img"
+          />
+          <h2 class="band__title">Who We Are</h2>
+          <p>
+            We are a community of learners, teachers, and researchers dedicated
+            to advancing knowledge and tackling real-world challenges. Our
+            mission blends rigorous academics with hands-on learning,
+            mentorship, and public impact.
+          </p>
+
+          <div class="cols-2">
+            <div>
+              <h3>Our Values</h3>
+              <ul>
+                <li>Academic excellence & integrity</li>
+                <li>Innovation with purpose</li>
+                <li>Inclusive community</li>
+                <li>Collaboration across disciplines</li>
+              </ul>
+            </div>
+            <div>
+              <h3>What We Do</h3>
+              <ul>
+                <li>Research that moves the field forward</li>
+                <li>Education that empowers every student</li>
+                <li>Partnerships with industry & society</li>
+                <li>Entrepreneurship & technology transfer</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Our History -->
+      <section id="history" class="band">
+        <div class="wrap">
+          <img
+            src="./assets/1950s-massachusetts-institute-of-technology-school-of-architecture-barker-library-building-10-and-great-dome-cambridge-ma-usa-r429-fst001-hars-property-universities-designer-exterior-neoclassical-by-institute-high-tech-higher-education-real.jpg"
+            alt="Who We Are"
+            class="section-img"
+          />
+          <h2 class="band__title">Our History</h2>
+          <p>
+            Since our founding, we’ve combined scientific curiosity with
+            practical problem-solving. From early laboratories to modern
+            research centers, our campus has evolved with the needs of each
+            generation while staying true to a culture of making.
+          </p>
+
+          <div class="timeline">
+            <article>
+              <h4>Founding Era</h4>
+              <p>
+                Built on the idea that knowledge should be applied to improve
+                society.
+              </p>
+            </article>
+            <article>
+              <h4>Growth & Discovery</h4>
+              <p>
+                Expanded programs in engineering, science, and the humanities;
+                global collaborations.
+              </p>
+            </article>
+            <article>
+              <h4>Innovation Today</h4>
+              <p>
+                Interdisciplinary research, startups, and impact across energy,
+                health, AI, and education.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Our Graduates -->
+      <section id="alumni" class="band band--alt">
+        <div class="wrap">
+          <h2 class="band__title">Our Graduates</h2>
+          <p class="muted">
+            Leaders, founders, and researchers making a difference around the
+            world.
+          </p>
+
+          <div class="alumni-grid">
+            <article class="alumni-card">
+              <img src="./assets/koFI aNNAN.webp" alt="" class="alumni-photo" />
+              <h3>Kofi Annan — M.S. in Management</h3>
+              <p>
+                Former Secretary-General of the United Nations and Nobel Peace
+                Prize laureate.
+              </p>
+              <a
+                href="https://en.wikipedia.org/wiki/Kofi_Annan"
+                class="btn btn--ghost"
+                target="_blank"
+                >Learn more</a
+              >
+            </article>
+
+            <article class="alumni-card">
+              <img
+                src="./assets/Real_Aldrin.webp"
+                alt=""
+                class="alumni-photo"
+              />
+              <h3>Buzz Aldrin — Sc.D. in Astronautics</h3>
+              <p>
+                Apollo 11 astronaut and the second person to walk on the Moon.
+              </p>
+              <a
+                href="https://en.wikipedia.org/wiki/Buzz_Aldrin"
+                class="btn btn--ghost"
+                target="_blank"
+                >Learn more</a
+              >
+            </article>
+
+            <article class="alumni-card">
+              <img src="./assets/RAGHURAM.jpeg" alt="" class="alumni-photo" />
+              <h3>Raghuram Rajan — Ph.D. in Management</h3>
+              <p>
+                Former Governor of the Reserve Bank of India and renowned
+                economist.
+              </p>
+              <a
+                href="https://en.wikipedia.org/wiki/Raghuram_Rajan"
+                class="btn btn--ghost"
+                target="_blank"
+                >Learn more</a
+              >
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid band band--alt" id="events">
+        <div class="wrap">
+          <h2 class="band__title">Upcoming Events</h2>
+          <ul class="events">
+            <li>
+              <time datetime="2025-11-05">Nov 5</time>
+              <a href="https://events.mit.edu" target="_blank" rel="noopener"
+                >Stata Center colloquium: Systems & AI</a
+              >
+            </li>
+            <li>
+              <time datetime="2025-11-09">Nov 9</time>
+              <a href="https://events.mit.edu" target="_blank" rel="noopener"
+                >Energy initiative seminar: Fusion progress</a
+              >
+            </li>
+            <li>
+              <time datetime="2025-11-14">Nov 14</time>
+              <a href="https://events.mit.edu" target="_blank" rel="noopener"
+                >Media Lab demo day</a
+              >
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer__inner">
+        <div class="cols">
+          <div>
+            <h3>Massachusetts Institute of Technology</h3>
+            <p>Cambridge, MA 02139</p>
+            <p>
+              <a href="https://www.mit.edu" target="_blank" rel="noopener"
+                >Visit Official Site</a
+              >
+            </p>
+          </div>
+          <div>
+            <h4>Resources</h4>
+            <ul>
+              <li><a href="#about">About</a></li>
+              <li><a href="#admissions">Admissions</a></li>
+              <li><a href="#research">Research</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Follow</h4>
+            <ul>
+              <li>
+                <a href="https://x.com/MIT" target="_blank" rel="noopener"
+                  >X/Twitter</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://www.youtube.com/mit"
+                  target="_blank"
+                  rel="noopener"
+                  >YouTube</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://www.linkedin.com/school/mit/"
+                  target="_blank"
+                  rel="noopener"
+                  >LinkedIn</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+        <p class="footnote">
+          © MIT (educational replica). Built for learning purposes only.
+        </p>
+      </div>
+      <script src="script.js"></script>
+    </footer>
+  </body>
+</html>
