@@ -100,7 +100,16 @@ body {
   filter: brightness(1.1);
 }
 
+/* Smooth hide/show of the sticky header */
+.mit-header { transition: transform .25s ease; }
+
+
 /* ===== Responsive ===== */
+
+@media (max-width: 900px) {
+  .mit-header.nav-hidden { transform: translateY(-100%); }
+}
+
 @media (max-width: 900px) {
   .mit-navwrap {
     flex-wrap: wrap;

@@ -31,4 +31,42 @@ const observer = new MutationObserver(() => {
     if (nav.classList.contains('is-open')) nav.style.display = 'block';
     else nav.style.display = 'none';
 });
-observer.observe(nav, { attributes: true, attributeFilter: ['class'] });    
+observer.observe(nav, { attributes: true, attributeFilter: ['class'] });
+
+// Hide sticky nav on scroll down (mobile only), show on scroll up
+(function () {
+    const header = document.querySelector('.mit-header');
+    if (!header) return;
+
+    const mq = window.matchMedia('(max-width: 900px)');
+    let lastY = window.scrollY;
+    let ticking = false;
+
+    function applyState() {
+        const y = window.scrollY;
+        if (mq.matches) {
+            if (y > lastY && y > 10) {
+                header.classList.add('nav-hidden');   // scrolling down -> hide
+            } else {
+                header.classList.remove('nav-hidden'); // scrolling up -> show
+            }
+        } else {
+            header.classList.remove('nav-hidden');   // always visible on desktop
+        }
+        lastY = Math.max(y, 0);
+    }
+
+    window.addEventListener('scroll', () => {
+        if (!ticking) {
+            requestAnimationFrame(() => {
+                applyState();
+                ticking = false;
+            });
+            ticking = true;
+        }
+    });
+
+    // Re-evaluate if screen size changes
+    mq.addEventListener('change', applyState);
+    applyState();
+})();
