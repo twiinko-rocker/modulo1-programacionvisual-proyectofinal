@@ -101,13 +101,16 @@ body {
 }
 
 /* Smooth hide/show of the sticky header */
-.mit-header { transition: transform .25s ease; }
-
+.mit-header {
+  transition: transform 0.25s ease;
+}
 
 /* ===== Responsive ===== */
 
 @media (max-width: 900px) {
-  .mit-header.nav-hidden { transform: translateY(-100%); }
+  .mit-header.nav-hidden {
+    transform: translateY(-100%);
+  }
 }
 
 @media (max-width: 900px) {
